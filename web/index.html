@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule Web — runtime demo</title>
+<meta name="description" content="Websites as signed capsules: pack, verify, run offline, sync deltas. Vanilla JS, no external resources.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#preview-heading">Skip to capsule preview</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <p class="eyebrow">Capsule Web · Slice C · web runtime</p>
+      <h1>Websites as signed capsules</h1>
+      <p class="lede">One file holds HTML, CSS, JS and data, plus a signature and an
+      expiry. It runs fully offline and syncs a small delta when the connection returns.</p>
+    </div>
+    <div class="status-card" aria-label="Runtime status">
+      <p class="status-row">
+        <span class="status-label">Connection</span>
+        <span id="connection-label" class="pill pill-online">Online</span>
+      </p>
+      <p class="status-row">
+        <span class="status-label">Installed</span>
+        <span id="version-label">nothing yet</span>
+      </p>
+      <p class="status-row">
+        <span class="status-label">Verification</span>
+        <span id="verify-label">—</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <div class="column column-controls">
+
+    <section class="panel" aria-labelledby="pack-heading">
+      <h2 id="pack-heading">1 · Pack or load a capsule</h2>
+      <p class="hint">The demo capsule is <strong>demo data generated in-page</strong>
+      (a mini site, v1, plus a v2 delta). It is packed into real CAP1 bytes here in
+      your browser, then parsed and hash-verified through the same code path as a
+      loaded file. Demo capsules carry a placeholder signature, so they run in
+      hash-only demo mode.</p>
+      <div class="button-row">
+        <button id="pack-demo" type="button">Pack demo v1 capsule</button>
+        <label class="file-label" for="load-file">Load a .capsule file</label>
+        <input id="load-file" type="file" accept=".capsule,application/octet-stream">
+      </div>
+      <p class="hint">A real <code>.capsule</code> file is parsed as CAP1, every file is
+      checked against its SHA-256, and the Ed25519 signature is verified via
+      SubtleCrypto when the browser supports it.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="offline-heading">
+      <h2 id="offline-heading">2 · Go offline, edit, reconnect</h2>
+      <div class="toggle-row">
+        <label class="switch-label" for="online-toggle">
+          <input id="online-toggle" type="checkbox" role="switch" checked>
+          <span>Online</span>
+        </label>
+        <button id="sync-btn" type="button">Check for updates</button>
+      </div>
+      <p class="hint">Flip the toggle off, write a note, then flip it back on:
+      reconnecting runs version negotiation and applies the v2 delta if one is due.</p>
+      <label class="field-label" for="note-input">Offline note (saved in localStorage)</label>
+      <textarea id="note-input" rows="3" placeholder="Write something while offline…"></textarea>
+      <p id="note-status" class="hint" aria-live="polite">No note saved yet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="attack-heading">
+      <h2 id="attack-heading">3 · Try to break it</h2>
+      <p class="hint">Both attacks must be rejected visibly, and the installed site
+      must keep running untouched.</p>
+      <div class="button-row">
+        <button id="tamper-btn" type="button">Tamper with payload</button>
+        <button id="expiry-btn" type="button">Load expired capsule</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Size stats</h2>
+      <dl class="stats">
+        <div><dt>Raw site files (v1)</dt><dd id="stat-raw">—</dd></div>
+        <div><dt>Capsule bytes (v1)</dt><dd id="stat-capsule">—</dd></div>
+        <div><dt>Delta bytes (v1 → v2)</dt><dd id="stat-delta">—</dd></div>
+        <div><dt>Full v2 capsule</dt><dd id="stat-full">—</dd></div>
+        <div><dt>Delta saving vs full</dt><dd id="stat-saving">—</dd></div>
+      </dl>
+      <p class="hint">Measured from the actual CAP1 bytes packed in this page
+      (zlib payload via CompressionStream when available).</p>
+    </section>
+  </div>
+
+  <div class="column column-preview">
+    <section class="panel preview-panel" aria-labelledby="preview-heading">
+      <div class="preview-head">
+        <h2 id="preview-heading">Capsule preview</h2>
+        <span id="preview-meta" class="hint">sandboxed iframe · CSS/JS/data inlined</span>
+      </div>
+      <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Working…</span>
+      </div>
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <iframe id="site-frame" title="Rendered capsule site"
+              sandbox="allow-scripts"
+              srcdoc="&lt;p style='font-family:system-ui;padding:1rem'&gt;Pack or load a capsule to render it here.&lt;/p&gt;"></iframe>
+    </section>
+
+    <section class="panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">Runtime log</h2>
+      <ol id="log" class="log" aria-live="polite" aria-label="Capsule runtime log"></ol>
+    </section>
+
+    <section class="panel" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Honest limits</h2>
+      <ul class="limits">
+        <li>Demo data only: the built-in site and its placeholder signature are
+        generated in-page. Real capsules need a real Ed25519 key; how you learn to
+        trust a publisher key is discussed in the spec, not solved here.</li>
+        <li>If this browser cannot verify Ed25519 via SubtleCrypto, loaded capsules
+        fall back to hash-only demo mode — signature not checked in this browser —
+        and say so in the log instead of pretending.</li>
+        <li>The preview inlines CSS/JS/data into a sandboxed iframe. That suits toy
+        sites; binary assets and multi-page routing are out of scope for this demo.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap site-footer">
+  <p>Capsule Web — vanilla JS, no external resources. Format: CAP1 (see CONTRACT.md / SPEC.md).</p>
+</footer>
+
+<script src="capsule.js"></script>
+</body>
+</html>
