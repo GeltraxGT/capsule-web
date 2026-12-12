@@ -1,0 +1,68 @@
+{
+  "core_available": false,
+  "core_message": "capsule.core is unavailable (ImportError: cannot import name 'core' from 'capsule' (capsule/__init__.py)). Slice A has not merged or is not importable; reporting fallback zlib size accounting, labelled as such. Re-run after Slice A merges for real capsule measurements.",
+  "generated_at": 1797086822,
+  "methodology": [
+    "Site: examples/mini-site (index.html, style.css, app.js, data.json), no external resources.",
+    "Raw page weight: sum of uncompressed file sizes.",
+    "Capsule/bundle size: real capsule bytes in core mode; in fallback mode, sum of per-file zlib.compress sizes plus canonical manifest JSON (correct-length placeholder key/hash) plus 8-byte header and 64-byte signature.",
+    "Delta: change one small value in data.json; core mode measures a real delta capsule, fallback mode estimates changed-file zlib bytes + delta manifest/signature overhead from file diff sizes.",
+    "Offline load proxy: parse manifest JSON, zlib-decompress every file, SHA-256 each file, parse data.json; repeated 500 times (full mode). Excludes signature verification and browser rendering.",
+    "Timings are this machine, this run; sizes are exact for the stated basis. Fallback figures are estimates and are labelled as such everywhere they appear."
+  ],
+  "metrics": {
+    "capsule_or_bundle_kind": "estimated capsule: per-file zlib bundle + manifest/signature overhead (fallback, core unavailable)",
+    "capsule_or_bundle_size_bytes": 5539,
+    "delta": {
+      "basis": "estimated: one changed file's zlib bytes + delta manifest/signature overhead (fallback accounting)",
+      "changed_file": "data.json",
+      "changed_file_raw_bytes": 593,
+      "changed_file_stored_bytes": 352,
+      "delta_bytes": 879,
+      "delta_ratio_of_full": 0.1587,
+      "full_bytes": 5539,
+      "saved_bytes_vs_full": 4660
+    },
+    "file_count": 4,
+    "files": [
+      {
+        "mime": "text/javascript",
+        "path": "app.js",
+        "size": 5527,
+        "stored": 2070
+      },
+      {
+        "mime": "application/json",
+        "path": "data.json",
+        "size": 593,
+        "stored": 352
+      },
+      {
+        "mime": "text/html",
+        "path": "index.html",
+        "size": 2142,
+        "stored": 973
+      },
+      {
+        "mime": "text/css",
+        "path": "style.css",
+        "size": 3063,
+        "stored": 1097
+      }
+    ],
+    "offline_load_proxy": {
+      "description": "parse manifest JSON + zlib-decompress every file + SHA-256 each file (+ parse data.json); excludes signature verification and browser rendering",
+      "iterations": 500,
+      "mean_ms": 0.2274,
+      "median_ms": 0.0859,
+      "min_ms": 0.0843
+    },
+    "raw_page_weight_bytes": 11325,
+    "size_ratio_vs_raw": 0.4891,
+    "zlib_bundle_bytes": 4492
+  },
+  "mode": "fallback-zlib-accounting",
+  "quick": false,
+  "schema_version": 1,
+  "site": "examples/mini-site"
+}
