@@ -1,7 +1,7 @@
 {
-  "core_available": false,
-  "core_message": "capsule.core is unavailable (ImportError: cannot import name 'core' from 'capsule' (capsule/__init__.py)). Slice A has not merged or is not importable; reporting fallback zlib size accounting, labelled as such. Re-run after Slice A merges for real capsule measurements.",
-  "generated_at": 1797086822,
+  "core_available": true,
+  "core_message": "capsule.core importable; real capsule measurements below.",
+  "generated_at": 1797087082,
   "methodology": [
     "Site: examples/mini-site (index.html, style.css, app.js, data.json), no external resources.",
     "Raw page weight: sum of uncompressed file sizes.",
@@ -11,17 +11,15 @@
     "Timings are this machine, this run; sizes are exact for the stated basis. Fallback figures are estimates and are labelled as such everywhere they appear."
   ],
   "metrics": {
-    "capsule_or_bundle_kind": "estimated capsule: per-file zlib bundle + manifest/signature overhead (fallback, core unavailable)",
-    "capsule_or_bundle_size_bytes": 5539,
+    "capsule_or_bundle_kind": "real capsule (capsule.core pack)",
+    "capsule_or_bundle_size_bytes": 5549,
     "delta": {
-      "basis": "estimated: one changed file's zlib bytes + delta manifest/signature overhead (fallback accounting)",
+      "basis": "real delta capsule from capsule.core.make_delta",
       "changed_file": "data.json",
-      "changed_file_raw_bytes": 593,
-      "changed_file_stored_bytes": 352,
-      "delta_bytes": 879,
-      "delta_ratio_of_full": 0.1587,
-      "full_bytes": 5539,
-      "saved_bytes_vs_full": 4660
+      "delta_bytes": 888,
+      "delta_ratio_of_full": 0.16,
+      "full_bytes": 5549,
+      "saved_bytes_vs_full": 4661
     },
     "file_count": 4,
     "files": [
@@ -53,15 +51,15 @@
     "offline_load_proxy": {
       "description": "parse manifest JSON + zlib-decompress every file + SHA-256 each file (+ parse data.json); excludes signature verification and browser rendering",
       "iterations": 500,
-      "mean_ms": 0.2274,
-      "median_ms": 0.0859,
-      "min_ms": 0.0843
+      "mean_ms": 0.3397,
+      "median_ms": 0.0861,
+      "min_ms": 0.0839
     },
     "raw_page_weight_bytes": 11325,
-    "size_ratio_vs_raw": 0.4891,
+    "size_ratio_vs_raw": 0.49,
     "zlib_bundle_bytes": 4492
   },
-  "mode": "fallback-zlib-accounting",
+  "mode": "core",
   "quick": false,
   "schema_version": 1,
   "site": "examples/mini-site"

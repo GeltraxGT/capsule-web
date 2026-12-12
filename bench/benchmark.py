@@ -401,7 +401,7 @@ def _try_core(site_dir: Path) -> dict:
                            ("make_delta", "create_delta", "delta")
                            if callable(getattr(core, name, None))), None)
         manifest = None
-        for name in ("inspect", "verify", "parse_manifest",
+        for name in ("inspect_manifest", "inspect", "verify", "parse_manifest",
                      "get_manifest", "read_manifest"):
             func = getattr(core, name, None)
             if not callable(func):
@@ -431,7 +431,7 @@ def _try_core(site_dir: Path) -> dict:
                             "old_manifest": manifest,
                             "manifest": manifest,
                             "base_manifest": manifest,
-                            "new_dir_or_capsule": site_value,
+                            "new_dir_or_capsule": site_value, "new_source": site_value,
                             "new_dir": site_value, "new_path": site_value,
                             "dir": site_value, "directory": site_value,
                             "path": site_value, "src": site_value,
