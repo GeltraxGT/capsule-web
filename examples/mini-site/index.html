@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule Notes — offline mini-site</title>
+<meta name="description" content="A tiny notes and weather site with no external resources, packaged as a Capsule Web example.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Capsule Notes</h1>
+  <p class="tagline">A small site that works with the network unplugged.</p>
+  <p class="status" id="net-status" role="status">Checking connection…</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="weather-heading">
+    <h2 id="weather-heading">Weather snapshot</h2>
+    <p class="muted" id="weather-note">Sample data bundled in <code>data.json</code> — not a live forecast.</p>
+    <div class="weather-grid" id="weather-grid"></div>
+  </section>
+
+  <section class="card" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Your notes</h2>
+    <p class="muted">Notes are stored locally in your browser (localStorage). Nothing leaves this device.</p>
+    <form id="note-form">
+      <label for="note-input">Add a note</label>
+      <div class="note-row">
+        <input id="note-input" name="note" type="text" autocomplete="off"
+               placeholder="e.g. Pack the capsule before the flight">
+        <button type="submit">Add</button>
+      </div>
+    </form>
+    <ul class="notes" id="notes-list"></ul>
+    <p class="muted" id="notes-empty">No notes yet. Add one above — it will still be here offline.</p>
+  </section>
+
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">About this example</h2>
+    <p>
+      This page, its stylesheet, its script, and its data file are the whole
+      site. There are no external fonts, images, scripts, or trackers, so the
+      four files can be packed into a single signed capsule and opened
+      anywhere, with or without a connection.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Capsule Web example · <span id="data-version">data version …</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
